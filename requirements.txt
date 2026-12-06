@@ -1,0 +1,5 @@
+pypdf
+Pillow
+# Optional (only for the Word <-> PDF features):
+pdf2docx
+docx2pdf
