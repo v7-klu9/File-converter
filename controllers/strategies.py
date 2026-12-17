@@ -1,10 +1,4 @@
-"""STRATEGY pattern.
-
-Every feature of the app is one *strategy*: a small class that knows how to do one
-kind of conversion. All of them share the same interface (ConversionStrategy), so the
-Controller can run any feature in the same way, without an if/else for each one.
-The strategies only choose WHAT to call; the real work stays in models/.
-"""
+"""Strategy pattern: each feature is a class with the same run() method."""
 from abc import ABC, abstractmethod
 
 from models import image_model, pdf_model, word_model
@@ -15,7 +9,7 @@ WORDS = [("Word files", ("*.docx", "*.doc"))]
 
 
 class ConversionStrategy(ABC):
-    """The common interface. The view reads the info fields; the controller calls run()."""
+    """Common interface of all features."""
     name = ""
     filetypes = []
     option_label = ""      # empty = this operation has no option
@@ -104,3 +98,7 @@ class WordToPdf(PerFileStrategy):
 
     def run_one(self, file, option, out_dir):
         return word_model.word_to_pdf(file, out_dir)
+
+
+# All features, in dropdown order
+OPERATIONS = [ConvertImages(), ImagesToPdf(), MergePdfs(), SplitPdf(), RotatePdf(), PdfToWord(), WordToPdf()]

@@ -1,14 +1,4 @@
-"""ADAPTER pattern.
-
-The outside tools we use for Word <-> PDF all work in different ways:
-  - pdf2docx   is a Python class:        Converter(path).convert(out)
-  - LibreOffice is a command-line program (subprocess)
-  - docx2pdf   is a Python function:     convert(path, out)
-
-Our code wants ONE simple way to talk to all of them: converter.convert(source, target).
-Each class below is an *adapter*: it wraps one tool and makes it look like that
-common interface (DocumentConverter). word_model.py only uses the interface.
-"""
+"""Adapter pattern: wraps each outside tool behind the same convert(source, target) method."""
 import os
 import shutil
 import subprocess
@@ -19,7 +9,7 @@ from .common import ConversionError, stem
 
 
 class DocumentConverter(ABC):
-    """The interface our code expects (the 'target' of the adapters)."""
+    """Common interface of all adapters."""
 
     @abstractmethod
     def convert(self, source, target):
@@ -47,7 +37,7 @@ class Pdf2DocxAdapter(DocumentConverter):
 
 
 class LibreOfficeAdapter(DocumentConverter):
-    """Adapts the LibreOffice command-line program (Word -> PDF). Free, works on any system."""
+    """Adapts the LibreOffice command-line program (Word -> PDF)."""
 
     def __init__(self, program):
         self._program = program
@@ -68,7 +58,7 @@ class LibreOfficeAdapter(DocumentConverter):
 
 
 class Docx2PdfAdapter(DocumentConverter):
-    """Adapts the docx2pdf package (Word -> PDF, needs Microsoft Word on Windows / macOS)."""
+    """Adapts the docx2pdf package (Word -> PDF, needs Microsoft Word)."""
 
     def __init__(self):
         try:

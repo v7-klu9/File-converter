@@ -1,13 +1,13 @@
 import os
 
 from models.common import ConversionError
-from .operation_factory import OperationFactory
+from .strategies import OPERATIONS
 
 
 class Controller:
     def __init__(self, view):
         self.view = view
-        self.operations = {name: OperationFactory.create(name) for name in OperationFactory.names()}
+        self.operations = {op.name: op for op in OPERATIONS}
         view.bind_controller(self)
         view.set_operations(list(self.operations))
         self.on_operation_changed()
